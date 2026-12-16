@@ -1,0 +1,41 @@
+{
+  // Loaded once on Plugin_Init (/restart). No in-game commands - edit this
+  // file and reload the plugin (plugins.unload / plugins.load) to apply
+  // changes.
+  "StartUp": {
+    "LogToFile": false // Log a line every 50 bonus mutations awarded.
+  },
+
+  "Mutation": {
+    // 1.0 = vanilla ARK, unchanged - the plugin becomes a no-op. 2.0 =
+    // roughly double vanilla's mutation chance. 3.0 = roughly triple. There
+    // is no SDK-exposed function for the native mutation roll to hook
+    // directly (it happens deep inside mating/gestation code before either
+    // BPStaticCreateBabyDino or BPStaticCreateBabyDinoNoAncestors runs - see
+    // the .cpp file header), so this works by giving each side (female/male)
+    // of every baby an independent EXTRA chance to add one more mutation
+    // point on top of whatever the game's own roll already gave it, sized
+    // from ARK's well-known ~2.5% native per-stat chance so the combined
+    // odds land close to that multiple of vanilla. Anything at or below 1.0
+    // disables the bonus entirely - this can only add chance on top of the
+    // native roll, never remove from it, so there is no way to go below
+    // vanilla.
+    "ChanceMultiplier": 1.0,
+
+    // A bonus point is never granted if the side's mutation count (after the
+    // game's own roll) is already at or above this cap - keeps this plugin
+    // from ever pushing a dino over your server's real mutation limit.
+    // Match this to your INI's mutation cap (vanilla default is 20).
+    "MaxAllowedRandomMutations": 20
+  },
+
+  // Case-insensitive substring match against the baby's full blueprint path.
+  // Any dino whose path contains one of these strings never receives a
+  // bonus mutation - e.g. "Titanosaur_Character_BP" excludes Titanosaurs
+  // (which cannot be bred/mutated in vanilla anyway, so this is just an
+  // example of the format). Leave the array empty to apply the bonus to
+  // every species.
+  "ExcludedDinoBPs": [
+    "Titanosaur_Character_BP"
+  ]
+}

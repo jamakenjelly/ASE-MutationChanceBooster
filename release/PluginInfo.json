@@ -1,0 +1,6 @@
+{
+  "FullName": "Mutation Chance Booster",
+  "Description": "Gives bred baby dinos an extra, independent per-side chance to roll one bonus mutation point, capped at your server's mutation limit.",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}

@@ -1,0 +1,10 @@
+{
+  "StartUp": {
+    "LogToFile": false
+  },
+  "Mutation": {
+    "ChanceMultiplier": 2.0,
+    "MaxAllowedRandomMutations": 20
+  },
+  "ExcludedDinoBPs": []
+}
